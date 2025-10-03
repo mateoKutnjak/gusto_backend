@@ -1,0 +1,16 @@
+Django
+djangorestframework
+djangorestframework-simplejwt
+django-allauth
+django-cors-headers
+
+channels
+channels-redis
+
+daphne
+
+psycopg[binary]
+
+pytest
+pytest-django
+python-dotenv

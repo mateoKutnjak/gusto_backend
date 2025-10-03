@@ -1,0 +1,30 @@
+FROM python:3.13-slim AS builder
+
+ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /opt/build
+
+# (Only if you build wheels like psycopg2 from source — safe to keep here)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential libpq-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# install dependencies into a virtualenv
+COPY requirements.txt .
+RUN python -m venv /venv \
+ && /venv/bin/pip install --upgrade pip \
+ && /venv/bin/pip install -r requirements.txt
+
+# ---------- dev: default stage for docker-compose (bind-mounted code) ----------
+FROM python:3.13-slim AS dev
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /usr/src/app
+
+# runtime libs (needed if psycopg2 links against libpq)
+RUN apt-get update && apt-get install -y --no-install-recommends libpq5 \
+ && rm -rf /var/lib/apt/lists/*
+
+# bring in the prebuilt virtualenv; compose will mount the code at runtime
+COPY --from=builder /venv /venv
+ENV PATH="/venv/bin:$PATH"
+
+# no CMD here — docker-compose provides it (runserver)
