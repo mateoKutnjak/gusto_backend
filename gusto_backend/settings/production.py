@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 import os
 from dotenv import load_dotenv
 
-from . import base
+from .base import *
 
 
 print("Loading production settings...")
