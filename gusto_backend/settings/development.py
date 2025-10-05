@@ -11,10 +11,10 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 """
 
 import os
+
 from dotenv import load_dotenv
 
-from .base import *
-
+from .base import *  # noqa: F403
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,4 +32,7 @@ load_dotenv(dotenv_path=os.path.join(BASE_DIR, ".env.dev"))
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ["*"]
+
+# Email backend for development (prints emails to the console)
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

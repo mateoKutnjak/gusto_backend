@@ -3,6 +3,9 @@ djangorestframework
 djangorestframework-simplejwt
 django-allauth
 django-cors-headers
+django-extensions
+
+djoser
 
 channels
 channels-redis
@@ -14,3 +17,5 @@ psycopg[binary]
 pytest
 pytest-django
 python-dotenv
+
+ruff
