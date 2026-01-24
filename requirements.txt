@@ -4,6 +4,7 @@ djangorestframework-simplejwt
 django-allauth
 django-cors-headers
 django-extensions
+django-health-check
 
 djoser
 

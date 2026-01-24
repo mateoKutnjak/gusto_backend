@@ -20,5 +20,7 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+    path('ht/', include('health_check.urls')),
+
     path("accounts/", include(("apps.accounts.urls", "accounts"), namespace="accounts"))
 ]
